@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>English Starter – Test d’ingresso (1ª Professionale) – V4.7 (full)</title>
+<style>
+  :root{--bg:#fff;--fg:#111;--muted:#566;--card:#f6f7f9;--accent:#1f7a3a;--accent2:#0b63ce;--ok:#199f40;--no:#d14242;--border:#e3e6ea;--radius:16px}
+  body.dark{--bg:#0f1216;--fg:#e9eef5;--muted:#b6c0cc;--card:#161b22;--accent:#47d36b;--accent2:#7ab2ff;--ok:#47d36b;--no:#ff6b6b;--border:#2a3240}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  header{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--bg) 80%,transparent);backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--border)}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+  h1{margin:0 0 6px;font-size:clamp(22px,3vw,30px)} .sub{color:var(--muted)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .btn{border:1px solid var(--border);background:var(--card);color:var(--fg);padding:.55rem .9rem;border-radius:999px;cursor:pointer;font-weight:700;text-decoration:none}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+  .btn.alt{background:var(--accent2);color:#fff;border-color:transparent}
+  .btn.ghost{background:transparent}
+  .tabs{display:flex;gap:8px;margin:18px 0 6px}
+  .tablink{padding:.7rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-weight:800}
+  .tablink.active{background:var(--accent2);color:#fff;border-color:transparent}
+  .panel{display:none}.panel.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .subhead{margin:6px 0 10px;color:var(--muted);font-weight:700}
+  details summary{cursor:pointer;font-weight:700}
+  code.ex{background:rgba(0,0,0,.06);padding:.1rem .35rem;border-radius:8px}
+  body.dark code.ex{background:rgba(255,255,255,.08)}
+  .pill{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);font-size:13px}
+
+  .ex{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+  .ex h4{margin:0 0 8px}
+  .q{margin:10px 0;padding:10px;border:1px dashed var(--border);border-radius:12px}
+  .q label{display:block;margin-bottom:6px}
+  .q input[type="text"], .q select, .q textarea{width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--border);background:#fff;color:#111}
+  body.dark .q input[type="text"],body.dark .q select,body.dark .q textarea{background:#0b0f14;color:var(--fg);border-color:#2a3240}
+  .ans{display:none;margin-top:8px;font-weight:700;color:var(--accent)}
+  .reveal{margin-top:8px}
+  .correct{outline:2px solid var(--ok)} .wrong{outline:2px solid var(--no)}
+  .legend{color:var(--muted);font-size:14px}
+  .foot{margin:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>English Starter – 1ª Professionale</h1>
+    <div class="sub">Teoria + Esercizi graduati. Schede dedicate per <b>Presenti</b> e <b>Passati</b>. Mostra soluzione, Controlla risposte, A+/A−, Dark Mode.</div>
+    <div class="toolbar" role="toolbar" aria-label="Strumenti">
+      <button class="btn" id="zoomMinus">A−</button>
+      <button class="btn" id="zoomPlus">A+</button>
+      <button class="btn" id="toggleDark">🌙/☀️</button>
+      <button class="btn ghost" id="showAll">Mostra tutte le soluzioni</button>
+      <button class="btn ghost" id="hideAll">Nascondi tutte</button>
+      <button class="btn primary" id="checkAll">Controlla risposte</button>
+      <button class="btn alt" id="resetAll">Reset</button>
+      <span class="legend">Il correttore accetta varianti: separa con <code class="ex">||</code>.</span>
+    </div>
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tablink active" data-tab="theory">Teoria</button>
+      <button class="tablink" data-tab="practice">Esercizi</button>
+    </nav>
+    <!-- Indice veloce (solo Presenti/Passati in Teoria) -->
+    <div class="toolbar" id="quicknav">
+      <b>Indice veloce:</b>
+      <a href="#presenti" class="btn ghost">Presenti</a>
+      <a href="#passati" class="btn ghost">Passati</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ====== TEORIA ====== -->
+  <section id="theory" class="panel active">
+    <div class="subhead">ELEMENTI BASE</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Articoli: <span class="pill">a / an / the</span></h3>
+        <ul>
+          <li><b>a</b> + suono consonante: <code class="ex">a bus</code></li>
+          <li><b>an</b> + suono vocale: <code class="ex">an apple</code>, <code class="ex">an hour</code></li>
+          <li><b>the</b> = specifico/unico: <code class="ex">the sun</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Plurale dei sostantivi</h3>
+        <ul>
+          <li><code class="ex">cat→cats</code> • <code class="ex">bus→buses</code> • <code class="ex">baby→babies</code></li>
+          <li>Irregolari: <code class="ex">man→men</code>, <code class="ex">child→children</code>, <code class="ex">person→people</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Dimostrativi &amp; Pronomi personali</h3>
+        <p><b>this/these</b> (vicino) • <b>that/those</b> (lontano)</p>
+        <p>Soggetto: <b>I,you,he,she,it,we,you,they</b> • Oggetto: <b>me,you,him,her,it,us,you,them</b></p>
+      </div>
+
+      <div class="card">
+        <h3>Possessivi (Aggettivi vs Pronomi)</h3>
+        <ul>
+          <li><b>Aggettivi</b>: <code class="ex">my, your, his, her, its, our, their</code> → <i>my book</i></li>
+          <li><b>Pronomi</b>: <code class="ex">mine, yours, his, hers, ours, theirs</code> → <i>This book is mine</i></li>
+          <li>No articolo davanti ai pronomi: ✗ <i>the mine</i></li>
+        </ul>
+      </div>
+
+      <div class="card" id="altro-theory">
+        <h3>Preposizioni, Avverbi, Quantifiers</h3>
+        <ul>
+          <li>Tempo: <b>in</b> June • <b>on</b> Monday • <b>at</b> 7</li>
+          <li>Luogo: <b>on</b> / <b>under</b> / <b>between</b></li>
+          <li>Frequenza: <b>always, usually, often, sometimes, never</b></li>
+          <li>some/any/no – many/much – few/little</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead" id="presenti">SCHEDE DEI PRESENTI</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Be – Present</h3>
+        <p><code class="ex">I am / you are / he-she-it is / we are / you are / they are</code> • Neg.: <code class="ex">am not / isn’t / aren’t</code> • Dom.: <code class="ex">Am/Is/Are + sogg...?</code></p>
+      </div>
+
+      <div class="card">
+        <h3>There is / There are</h3>
+        <p><code class="ex">There is a car.</code> • <code class="ex">There are two cars.</code> • Neg.: <code class="ex">There isn’t / There aren’t</code> • Dom.: <code class="ex">Is there…? Are there…?</code></p>
+      </div>
+
+      <div class="card">
+        <h3>Have got</h3>
+        <p><code class="ex">I’ve got / He’s got</code> • Neg.: <code class="ex">haven’t/hasn’t got</code> • Dom.: <code class="ex">Have you got…?</code></p>
+      </div>
+
+      <div class="card">
+        <h3>Present Simple</h3>
+        <ul>
+          <li>3ª pers.: <b>-s/-es</b> (<code class="ex">he goes</code>)</li>
+          <li>Neg.: <code class="ex">don’t/doesn’t + base</code> • Dom.: <code class="ex">Do/Does + sogg + base?</code></li>
+          <li>Abitudini, routine, fatti generali</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Present Continuous</h3>
+        <p><b>Forma</b>: <code class="ex">am/is/are + verbo-ing</code> → azione in corso/temporanea. <code class="ex">I’m studying now.</code></p>
+        <p><b>Negativa</b>: <code class="ex">am not / isn’t / aren’t + -ing</code></p>
+        <p><b>Domanda (Yes/No)</b>: <code class="ex">Am/Is/Are + soggetto + -ing?</code> → <i>Are you studying?</i></p>
+        <p><b>Wh- domanda</b>: <code class="ex">Wh- + am/is/are + sogg + -ing?</code> → <i>What is he doing?</i></p>
+        <p><b>Simple vs Continuous</b>: abitudine vs adesso.</p>
+      </div>
+
+      <div class="card">
+        <h3>Imperativo</h3>
+        <p><code class="ex">Open the book.</code> • Neg.: <code class="ex">Don’t shout!</code></p>
+      </div>
+    </div>
+
+    <div class="subhead" id="passati">SCHEDE DEI PASSATI</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Past Simple</h3>
+        <ul>
+          <li><b>be</b>: <code class="ex">I was / you were</code></li>
+          <li>Regolari: <code class="ex">-ed</code> (<code class="ex">walk→walked</code>)</li>
+          <li>Irregolari base: <code class="ex">go→went, have→had, see→saw, come→came, get→got</code></li>
+        </ul>
+        <p><b>Domande</b>: <code class="ex">Did + sogg + base?</code> (es. <i>Did you see…?</i>) • con <b>be</b>: <code class="ex">Was/Were + sogg…?</code> (es. <i>Were you at home?</i>)</p>
+      </div>
+
+      <div class="card">
+        <h3>Past Continuous</h3>
+        <p><b>Forma</b>: <code class="ex">was/were + verbo-ing</code> → azione in corso nel passato. <code class="ex">I was watching TV when you called.</code></p>
+        <p><b>Negativa</b>: <code class="ex">wasn’t / weren’t + -ing</code></p>
+        <p><b>Domanda (Yes/No)</b>: <code class="ex">Was/Were + soggetto + -ing?</code> → <i>Were they studying?</i></p>
+        <p><b>Wh- domanda</b>: <code class="ex">Wh- + was/were + sogg + -ing?</code> → <i>What were you doing at 7?</i></p>
+      </div>
+
+      <div class="card">
+        <h3>Used to</h3>
+        <p>Abitudini nel passato: <code class="ex">I used to play football.</code> (ora non più)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ESERCIZI ====== -->
+  <section id="practice" class="panel">
+    <!-- Mini sommario interno ESERCIZI -->
+    <div class="toolbar" id="pracnav">
+      <b>Vai a:</b>
+      <a href="#prac-presenti" class="btn ghost">Presenti</a>
+      <a href="#prac-passati" class="btn ghost">Passati</a>
+      <a href="#prac-altro" class="btn ghost">Altro</a>
+    </div>
+
+    <div class="subhead" id="prac-presenti">PRESENTI – ESERCIZI DEDICATI</div>
+    <div class="ex" data-group="be-pres">
+      <h4>1) BE (Present) – completa/scegli</h4>
+      <div class="q" data-type="fill" data-answer="I am"><label>a) ___ very tired.</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>I am</b></div></div>
+      <div class="q" data-type="mc" data-answer="Are you Italian?"><label>b) Domanda corretta:</label><select><option></option><option>Do you Italian?</option><option>Are you Italian?</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>Are you Italian?</b></div></div>
+      <div class="q" data-type="fill" data-answer="He isn’t||He isn't"><label>c) Negativa: <i>He ___</i> at school.</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>He isn’t</b></div></div>
+    </div>
+
+    <div class="ex" data-group="there">
+      <h4>2) There is / There are</h4>
+      <div class="q" data-type="mc" data-answer="There is"><label>a) ___ a new student in our class.</label><select><option></option><option>There is</option><option>There are</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>There is</b></div></div>
+      <div class="q" data-type="fill" data-answer="Are there"><label>b) Domanda: ___ any rooms available?</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>Are there</b> …?</div></div>
+    </div>
+
+    <div class="ex" data-group="havegot">
+      <h4>3) Have got</h4>
+      <div class="q" data-type="fill" data-answer="Have you got"><label>a) ___ a bike? (you)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>Have you got</b> …?</div></div>
+      <div class="q" data-type="fill" data-answer="hasn’t got||hasn't got"><label>b) He ___ a computer. (neg.)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>hasn’t got</b></div></div>
+    </div>
+
+    <div class="ex" data-group="pres-simple">
+      <h4>4) Present Simple – 3ª persona, negazioni, domande</h4>
+      <div class="q" data-type="mc" data-answer="walks"><label>a) He ___ to school. (walk)</label><select><option></option><option>walk</option><option>walks</option><option>is walk</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>walks</b></div></div>
+      <div class="q" data-type="fill" data-answer="doesn’t like||doesn't like"><label>b) She ___ maths. (not / like)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>doesn’t like</b></div></div>
+      <div class="q" data-type="fill" data-answer="Do they play"><label>c) ___ football on Sunday? (they / play)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>Do they play</b> …?</div></div>
+    </div>
+
+    <div class="ex" data-group="pres-cont">
+      <h4>5) Present Continuous – forme</h4>
+      <div class="q" data-type="fill" data-answer="is studying"><label>a) She ___ now. (study)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>is studying</b></div></div>
+      <div class="q" data-type="fill" data-answer="are playing"><label>b) They ___ in the park. (play)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>are playing</b></div></div>
+      <div class="q" data-type="mc" data-answer="present continuous"><label>c) “in questo momento” →</label><select><option></option><option>present simple</option><option>present continuous</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>present continuous</b></div></div>
+    </div>
+
+    <div class="ex" data-group="pres-cont-questions">
+      <h4>6) Present Continuous – domande</h4>
+      <div class="q" data-type="fill" data-answer="Are you studying?"><label>a) (you / study) → Yes/No:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Are you studying?</b></div></div>
+      <div class="q" data-type="fill" data-answer="What is he doing?"><label>b) (he / do / what) → Wh-:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>What is he doing?</b></div></div>
+      <div class="q" data-type="mc" data-answer="Are they playing football?"><label>c) Scegli la domanda corretta:</label><select><option></option><option>Do they playing football?</option><option>Are they playing football?</option><option>They are playing football?</option></select><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Are they playing football?</b></div></div>
+    </div>
+
+    <div class="subhead" id="prac-passati">PASSATI – ESERCIZI DEDICATI</div>
+    <div class="ex" data-group="past-simple">
+      <h4>7) Past Simple – regolari/irregolari</h4>
+      <div class="q" data-type="mc" data-answer="was"><label>a) I ___ at home yesterday. (be)</label><select><option></option><option>am</option><option>was</option><option>were</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>was</b></div></div>
+      <div class="q" data-type="fill" data-answer="went"><label>b) We ___ to Milan last week. (go)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>went</b></div></div>
+      <div class="q" data-type="fill" data-answer="didn’t see||didn't see"><label>c) I ___ you yesterday. (not / see)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>didn’t see</b></div></div>
+    </div>
+
+    <div class="ex" data-group="past-simple-questions">
+      <h4>8) Past Simple – domande</h4>
+      <div class="q" data-type="fill" data-answer="Did you go to school yesterday?"><label>a) (you / go / to school / yesterday) → Yes/No:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Did you go to school yesterday?</b></div></div>
+      <div class="q" data-type="fill" data-answer="Where did she live?"><label>b) (she / live / where) → Wh-:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Where did she live?</b></div></div>
+      <div class="q" data-type="fill" data-answer="Were you at home last night?"><label>c) (you / at home / last night) → con <i>be</i>:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Were you at home last night?</b></div></div>
+    </div>
+
+    <div class="ex" data-group="past-cont">
+      <h4>9) Past Continuous – forme</h4>
+      <div class="q" data-type="fill" data-answer="was watching"><label>a) I ___ TV when you called. (watch)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>was watching</b></div></div>
+      <div class="q" data-type="fill" data-answer="were walking"><label>b) They ___ home at 7 pm. (walk)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>were walking</b></div></div>
+    </div>
+
+    <div class="ex" data-group="past-cont-questions">
+      <h4>10) Past Continuous – domande</h4>
+      <div class="q" data-type="fill" data-answer="Were they studying at 8 pm?"><label>a) (they / study / at 8 pm) → Yes/No:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Were they studying at 8 pm?</b></div></div>
+      <div class="q" data-type="fill" data-answer="What were you doing when I called?"><label>b) (you / do / what / when I called) → Wh-:</label><input type="text"/><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>What were you doing when I called?</b></div></div>
+      <div class="q" data-type="mc" data-answer="Was he sleeping at 10?"><label>c) Scegli la domanda corretta:</label><select><option></option><option>Did he sleeping at 10?</option><option>Was he sleeping at 10?</option><option>He was sleeping at 10?</option></select><button class="btn reveal">Mostra soluzione</button><div class="ans"><b>Was he sleeping at 10?</b></div></div>
+    </div>
+
+    <div class="subhead" id="prac-altro">ALTRO – Possessivi, Comparativi, Relative, ecc.</div>
+    <div class="ex" data-group="posspron2">
+      <h4>11) Possessivi – trasformazioni</h4>
+      <div class="q" data-type="fill" data-answer="This phone is hers"><label>a) This is her phone. → (pronome)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>This phone is hers</b></div></div>
+      <div class="q" data-type="fill" data-answer="Those bikes are theirs"><label>b) Those are their bikes. →</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>Those bikes are theirs</b></div></div>
+    </div>
+
+    <div class="ex" data-group="comp">
+      <h4>12) Comparativi / Superlativi</h4>
+      <div class="q" data-type="fill" data-answer="taller"><label>a) Tom is (tall) than Ben →</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>taller</b></div></div>
+      <div class="q" data-type="fill" data-answer="the most interesting"><label>b) It’s ___ film. (interesting)</label><input type="text"/><button class="btn reveal">Soluzione</button><div class="ans"><b>the most interesting</b></div></div>
+    </div>
+
+    <div class="ex" data-group="rel">
+      <h4>13) Relative (who / which / that)</h4>
+      <div class="q" data-type="mc" data-answer="who"><label>a) The girl ___ sits here is Anna.</label><select><option></option><option>who</option><option>which</option><option>that</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>who</b></div></div>
+      <div class="q" data-type="mc" data-answer="which||that"><label>b) The book ___ I like is blue.</label><select><option></option><option>who</option><option>which</option><option>that</option></select><button class="btn reveal">Soluzione</button><div class="ans"><b>which</b> (anche <b>that</b>)</div></div>
+    </div>
+
+    <div class="ex" data-group="reading">
+      <h4>14) Mini-reading (True/False)</h4>
+      <div class="q" data-type="tf" data-answer="T">
+        <label><b>Text:</b> Jake is 15. He lives in Milan and he has got a dog. He usually goes to school by bus.</label>
+        <label>a) Jake is fifteen. (T/F)</label>
+        <select><option></option><option>T</option><option>F</option></select>
+        <button class="btn reveal">Soluzione</button><div class="ans"><b>T</b></div>
+      </div>
+      <div class="q" data-type="tf" data-answer="F">
+        <label>b) He goes to school by car. (T/F)</label>
+        <select><option></option><option>T</option><option>F</option></select>
+        <button class="btn reveal">Soluzione</button><div class="ans"><b>F</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">© 2025 – Dipartimento di Inglese, IIS Mendel – Uso didattico interno.</div>
+</main>
+
+<script>
+(function(){
+  // Tabs
+  const tabs=[...document.querySelectorAll('.tablink')];
+  const panels=[...document.querySelectorAll('.panel')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active')); panels.forEach(p=>p.classList.remove('active'));
+    b.classList.add('active'); document.getElementById(b.dataset.tab).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  // Dark
+  const toggle=document.getElementById('toggleDark');
+  if(localStorage.getItem('prefersDark')==='1') document.body.classList.add('dark');
+  toggle.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('prefersDark',document.body.classList.contains('dark')?'1':'0');});
+  // Zoom
+  let size=parseInt(getComputedStyle(document.body).fontSize,10)||17;
+  document.getElementById('zoomPlus').onclick=()=>{size=Math.min(size+1,24);document.body.style.fontSize=size+'px';};
+  document.getElementById('zoomMinus').onclick=()=>{size=Math.max(size-1,14);document.body.style.fontSize=size+'px';};
+  // Reveal one
+  document.querySelectorAll('.reveal').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const ans=btn.parentElement.querySelector('.ans'); ans.style.display=ans.style.display==='block'?'none':'block';
+    });
+  });
+  // Show/Hide all
+  document.getElementById('showAll').onclick=()=>document.querySelectorAll('.ans').forEach(a=>a.style.display='block');
+  document.getElementById('hideAll').onclick=()=>document.querySelectorAll('.ans').forEach(a=>a.style.display='none');
+  // Reset
+  document.getElementById('resetAll').onclick=()=>{
+    document.querySelectorAll('input[type="text"], textarea').forEach(i=>{i.value='';i.classList.remove('correct','wrong');});
+    document.querySelectorAll('select').forEach(s=>{s.value='';s.classList.remove('correct','wrong');});
+  };
+  // Checker (accetta varianti || e apostrofi tipografici)
+  function norm(s){return (s||'').trim().toLowerCase().replaceAll('’',"'");}
+  function okAnswer(user, key){
+    if(!key) return false;
+    const options = key.split('||').map(k=>norm(k));
+    return options.includes(norm(user));
+  }
+  document.getElementById('checkAll').addEventListener('click',()=>{
+    let score=0,total=0;
+    document.querySelectorAll('.q').forEach(q=>{
+      const type=q.dataset.type; const key=(q.dataset.answer||'');
+      total++;
+      q.querySelectorAll('input,select,textarea').forEach(el=>el.classList.remove('correct','wrong'));
+      if(type==='fill'){
+        const inp=q.querySelector('input,textarea');
+        const ok=okAnswer(inp.value,key);
+        inp.classList.add(ok?'correct':'wrong'); if(ok) score++;
+      }else if(type==='mc' || type==='tf'){
+        const sel=q.querySelector('select'); const ok=okAnswer(sel.value,key);
+        sel.classList.add(ok?'correct':'wrong'); if(ok) score++;
+      }
+    });
+    alert(`Punteggio: ${score} / ${total}`);
+  });
+  // Smooth scroll (indice generale + indice esercizi)
+  function smoothNav(selector){
+    document.querySelectorAll(selector).forEach(link=>{
+      link.addEventListener('click', e=>{
+        const target = document.querySelector(link.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+  }
+  smoothNav('#quicknav a');
+  smoothNav('#pracnav a');
+})();
+</script>
+</body>
+</html>
